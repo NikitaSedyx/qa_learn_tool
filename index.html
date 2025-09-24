@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux QA Playground</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Linux QA Playground</h1>
+            <div class="mode-selector">
+                <button id="freeMode" class="mode-btn active" data-mode="free">Free Practice</button>
+                <button id="lessonMode" class="mode-btn" data-mode="lesson">Guided Lessons</button>
+            </div>
+            <div class="controls">
+                <button id="resetBtn" class="control-btn">Reset</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Side Panel for Lessons -->
+            <aside id="sidePanel" class="side-panel hidden">
+                <div class="panel-header">
+                    <h3 id="panelTitle">Guided Lessons</h3>
+                    <button id="closePanelBtn" class="close-btn">&times;</button>
+                </div>
+                <div id="panelContent" class="panel-content">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </aside>
+
+            <!-- Terminal Container -->
+            <main class="terminal-container">
+                <div id="terminal" class="terminal">
+                    <div id="terminalOutput" class="terminal-output">
+                        <div class="welcome-message">
+                            <h2>Welcome to Linux QA Playground!</h2>
+                            <p>A safe environment to practice Linux commands.</p>
+                            <p>Type <strong>help</strong> to see available commands.</p>
+                            <p>Choose a mode from the header to get started.</p>
+                        </div>
+                    </div>
+                    <div class="terminal-input-container">
+                        <span id="prompt" class="prompt">qa@playground:~$</span>
+                        <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Text Editor Modal -->
+        <div id="editorModal" class="modal hidden">
+            <div class="modal-content editor-modal">
+                <div class="editor-header">
+                    <span id="editorTitle">nano - editing file</span>
+                    <button id="closeEditorBtn" class="close-btn">&times;</button>
+                </div>
+                <textarea id="editorTextarea" class="editor-textarea" spellcheck="false"></textarea>
+                <div class="editor-footer">
+                    <span>Ctrl+S to save | Ctrl+X to exit</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="statusText">Ready</span>
+        </div>
+    </div>
+
+    <script src="filesystem.js"></script>
+    <script src="commands.js"></script>
+    <script src="lessons.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
